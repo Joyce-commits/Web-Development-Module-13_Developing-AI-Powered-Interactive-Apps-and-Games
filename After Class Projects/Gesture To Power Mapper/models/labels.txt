@@ -1,0 +1,4 @@
+0 palm
+1 thumps up
+2 peace
+3 pointer

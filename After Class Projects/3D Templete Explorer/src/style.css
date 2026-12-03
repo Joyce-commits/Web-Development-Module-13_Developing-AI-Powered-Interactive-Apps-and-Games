@@ -1,0 +1,114 @@
+:root {
+    color-scheme: dark;
+    --panel: rgba(14, 18, 32, 0.74);
+    --line: rgba(255, 255, 255, 0.12);
+    --text: #eef2ff;
+    --muted: #b7bfdc;
+    font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #05070d;
+    color: var(--text);
+}
+
+canvas {
+    display: block;
+}
+
+.overlay {
+    position: fixed;
+    inset: 16px auto auto 16px;
+    z-index: 10;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 18px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+.overlay h1 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
+.overlay p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    font-size: .95rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.card {
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .04);
+}
+
+.card b {
+    display: block;
+    font-size: .78rem;
+    margin-bottom: 4px;
+    color: #d3dcff;
+}
+
+.footer {
+    margin-top: 12px;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: .76rem;
+    background: rgba(158, 132, 255, .15);
+    border: 1px solid rgba(158, 132, 255, .22);
+}
+
+.notice {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    max-width: 420px;
+    z-index: 10;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    color: var(--muted);
+    font-size: .82rem;
+    backdrop-filter: blur(12px);
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notice {
+        left: 16px;
+        right: 16px;
+        max-width: none;
+    }
+}
